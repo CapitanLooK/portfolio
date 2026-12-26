@@ -38,13 +38,13 @@ jobs:
           password: ${{ secrets.HARBOR_PASSWORD }}
 
       # 5. Build y push para ARM64 con build arg para Next.js fonts
-      - name: Build and push Docker image (ARM64)
-        uses: docker/build-push-action@v5
+      - name: Build and push Docker image (amd64)
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: privateregistry.404lab.site/portfolio/portfolio:${{ env.VERSION }}
-          platforms: linux/arm64
+          platforms: linux/amd64
           build-args: |
             NEXT_DISABLE_FONT_DOWNLOADS=1
 
